@@ -1,0 +1,63 @@
+{
+  "adminPassword": "admin123",
+  "lunches": [
+    {
+      "id": "b57b27fa-8691-442c-a913-8152f885b9f1",
+      "date": "2026-06-01",
+      "name": "Pileći paprikaš s rižom",
+      "description": "Ukusni domaći pileći paprikaš u bogatom umaku od paprike, poslužen s mekom bijelom rižom. Savršen obrok za energičan dan!",
+      "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgNDAwIDMwMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImJnIiBjeD0iNTAlIiBjeT0iNTAlIiByPSI1MCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojRkZEM0EzO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6I0ZGRDNBM2NjO3N0b3Atb3BhY2l0eToxIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0idXJsKCNiZykiIHJ4PSIyNCIvPgogIDxjaXJjbGUgY3g9IjIwMCIgY3k9IjE1MCIgcj0iMTEwIiBmaWxsPSJ3aGl0ZSIgZmlsbC1vcGFjaXR5PSIwLjM1Ii8+CiAgPHRleHQgeD0iMjAwIiB5PSIxNzUiIGZvbnQtc2l6ZT0iMTMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7wn42XPC90ZXh0Pgo8L3N2Zz4=",
+      "likes": [
+        "demo_fp_2"
+      ],
+      "ratings": [
+        {
+          "fingerprint": "demo_fp_1",
+          "value": 5
+        }
+      ],
+      "reviews": [
+        {
+          "id": "b7a23654-0f1e-46ca-b93d-0bcc411919e4",
+          "author": "Maja Kovač",
+          "text": "Super ukusno! Paprikaš je bio savršen 😋",
+          "date": "2026-06-01"
+        }
+      ]
+    },
+    {
+      "id": "e0ab53ca-b073-472c-81cb-d4d60f74fa6c",
+      "date": "2026-05-30",
+      "name": "Pizza margherita",
+      "description": "Klasična talijanska pizza s rajčičnim umakom, mozzarellom i svježim bosiljkom. Hrskavo tijesto, bogat okus!",
+      "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgNDAwIDMwMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImJnIiBjeD0iNTAlIiBjeT0iNTAlIiByPSI1MCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojRkZEREUxO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6I0ZGRERFMWNjO3N0b3Atb3BhY2l0eToxIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0idXJsKCNiZykiIHJ4PSIyNCIvPgogIDxjaXJjbGUgY3g9IjIwMCIgY3k9IjE1MCIgcj0iMTEwIiBmaWxsPSJ3aGl0ZSIgZmlsbC1vcGFjaXR5PSIwLjM1Ii8+CiAgPHRleHQgeD0iMjAwIiB5PSIxNzUiIGZvbnQtc2l6ZT0iMTMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7wn42VPC90ZXh0Pgo8L3N2Zz4=",
+      "likes": [],
+      "ratings": [],
+      "reviews": []
+    },
+    {
+      "id": "f63cab07-21c3-4fdf-a63d-0ef8230802c4",
+      "date": "2026-05-29",
+      "name": "Tjestenina bolognese",
+      "description": "Ukusna tjestenina s tradicionalnim mesnim umakom bolognese. Posuta parmezanom i ukrašena svježim peršinom.",
+      "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgNDAwIDMwMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImJnIiBjeD0iNTAlIiBjeT0iNTAlIiByPSI1MCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojRTJDQ0ZGO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6I0UyQ0NGRmNjO3N0b3Atb3BhY2l0eToxIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0idXJsKCNiZykiIHJ4PSIyNCIvPgogIDxjaXJjbGUgY3g9IjIwMCIgY3k9IjE1MCIgcj0iMTEwIiBmaWxsPSJ3aGl0ZSIgZmlsbC1vcGFjaXR5PSIwLjM1Ii8+CiAgPHRleHQgeD0iMjAwIiB5PSIxNzUiIGZvbnQtc2l6ZT0iMTMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7wn42dPC90ZXh0Pgo8L3N2Zz4=",
+      "likes": [],
+      "ratings": [],
+      "reviews": []
+    }
+  ],
+  "suggestions": [
+    {
+      "id": "dc7ac31c-fe29-4798-b7fd-4ad34ee62644",
+      "author": "Ana Horvat",
+      "text": "Voljela bih da imamo palačinke s nutellom i jagodama!",
+      "date": "2026-06-01"
+    },
+    {
+      "id": "56998887-b72a-4c5a-86bd-1543fabd93a7",
+      "author": "Luka Perić",
+      "text": "Molim vas da napravite pizza s gljivama, jako mi je ukusna!",
+      "date": "2026-06-01"
+    }
+  ]
+}

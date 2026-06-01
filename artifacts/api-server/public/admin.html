@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin — Šareni tanjur</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+
+<header class="admin-header">
+  <h1>🔐 Admin Panel</h1>
+  <div class="subtitle">Šareni tanjur — upravljanje</div>
+  <a href="/" class="back-btn">← Natrag na početnu</a>
+</header>
+
+<div id="toast-container" class="toast-container"></div>
+
+<!-- LOGIN SECTION -->
+<div id="login-section" class="container">
+  <div class="login-wrap">
+    <div class="lock-icon">🔒</div>
+    <h2>Admin pristup</h2>
+    <p>Unesite administratorsku lozinku za nastavak</p>
+    <div class="form-group">
+      <input id="pw-input" class="form-control" type="password" placeholder="Lozinka..." onkeydown="if(event.key==='Enter') doLogin()"/>
+    </div>
+    <button class="btn btn-purple" style="width:100%" onclick="doLogin()">🔓 Prijava</button>
+    <div id="login-error" style="color:var(--red);margin-top:10px;font-size:0.88rem;display:none">
+      ❌ Neispravna lozinka!
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="admin-section" class="container" style="display:none">
+  
+  <nav class="admin-nav">
+    <button class="nav-btn" style="background:var(--green);color:white" onclick="showPanel('add-lunch')">➕ Dodaj užinu</button>
+    <button class="nav-btn" style="background:var(--blue);color:white" onclick="showPanel('lunches')">📋 Sve užine</button>
+    <button class="nav-btn" style="background:var(--pink);color:white" onclick="showPanel('suggestions')">💡 Prijedlozi</button>
+    <button class="nav-btn" style="background:var(--orange);color:white" onclick="showPanel('settings')">⚙️ Postavke</button>
+  </nav>
+
+  <!-- ADD LUNCH PANEL -->
+  <div id="panel-add-lunch" class="section-panel active">
+    <div class="section-title" style="color:var(--green)">➕ Dodaj novu užinu</div>
+    <div class="form-card">
+      <div class="form-group">
+        <label class="form-label">Datum 📅</label>
+        <input id="lunch-date" class="form-control" type="date"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Naziv jela 🍽️</label>
+        <input id="lunch-name" class="form-control" type="text" placeholder="Npr. Pileći paprikaš s rižom" oninput="onNameChange()"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Opis</label>
+        <textarea id="lunch-desc" class="form-control" rows="3" placeholder="Kratki opis jela..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Slika jela</label>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
+          <button type="button" class="btn btn-teal" style="font-size:0.82rem;padding:8px 14px" onclick="document.getElementById('img-upload').click()">
+            📁 Učitaj sliku
+          </button>
+          <button type="button" class="btn btn-yellow" style="font-size:0.82rem;padding:8px 14px" onclick="generateAutoImage()">
+            🎨 Auto-generiraj clipart
+          </button>
+          <span style="font-size:0.78rem;color:var(--muted)">ili ostavite prazno za auto</span>
+        </div>
+        <input id="img-upload" type="file" accept="image/*" style="display:none" onchange="onFileUpload(event)"/>
+        <img id="img-preview" class="image-preview" src="" alt="Pregled"/>
+        <input id="lunch-image" type="hidden"/>
+      </div>
+      <button class="btn btn-green" style="width:100%;font-size:1rem;padding:13px" onclick="addLunch()">
+        ✅ Spremi užinu
+      </button>
+    </div>
+  </div>
+
+  <!-- ALL LUNCHES PANEL -->
+  <div id="panel-lunches" class="section-panel">
+    <div class="section-title" style="color:var(--blue)">📋 Sve užine</div>
+    <div id="admin-lunches-list">
+      <div class="loading-center"><div class="spinner"></div></div>
+    </div>
+  </div>
+
+  <!-- SUGGESTIONS PANEL -->
+  <div id="panel-suggestions" class="section-panel">
+    <div class="section-title" style="color:var(--pink)">💡 Prijedlozi učenika</div>
+    <div id="admin-suggestions-list">
+      <div class="loading-center"><div class="spinner"></div></div>
+    </div>
+  </div>
+
+  <!-- SETTINGS PANEL -->
+  <div id="panel-settings" class="section-panel">
+    <div class="section-title" style="color:var(--orange)">⚙️ Postavke</div>
+    <div class="form-card">
+      <h3 style="font-weight:800;margin-bottom:16px;color:var(--purple)">🔑 Promjena lozinke</h3>
+      <div class="form-group">
+        <label class="form-label">Trenutna lozinka</label>
+        <input id="cur-pw" class="form-control" type="password" placeholder="Trenutna lozinka"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nova lozinka</label>
+        <input id="new-pw" class="form-control" type="password" placeholder="Nova lozinka (min. 4 znaka)"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Potvrdi novu lozinku</label>
+        <input id="new-pw2" class="form-control" type="password" placeholder="Ponovi novu lozinku"/>
+      </div>
+      <button class="btn btn-orange" style="width:100%" onclick="changePassword()">💾 Spremi novu lozinku</button>
+    </div>
+    <div class="form-card" style="margin-top:16px">
+      <h3 style="font-weight:800;margin-bottom:12px;color:var(--red)">🚪 Odjava</h3>
+      <p style="color:var(--muted);margin-bottom:14px;font-size:0.9rem">Odjavite se iz admin panela.</p>
+      <button class="btn btn-red" style="width:100%" onclick="doLogout()">Odjavi se</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="/js/admin.js"></script>
+</body>
+</html>

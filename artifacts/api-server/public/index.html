@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Šareni tanjur 🍽️</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+  <meta name="theme-color" content="#FF6B6B"/>
+</head>
+<body>
+
+<header class="header">
+  <h1>🍽️ Šareni tanjur</h1>
+  <div class="tagline">Što jedeš danas u školi? 🌈</div>
+</header>
+
+<div id="toast-container" class="toast-container"></div>
+
+<main class="container">
+
+  <!-- TODAY'S LUNCH -->
+  <div class="section-title" style="color:var(--orange)">🌟 Danas za užinu</div>
+  <div id="today-section">
+    <div class="loading-center"><div class="spinner"></div></div>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="section-title" style="color:var(--blue)">🔍 Pretraži užine</div>
+  <div class="search-box">
+    <input id="search-input" class="search-input" type="text" placeholder="Upišite naziv užine..."/>
+    <button class="btn btn-blue" onclick="doSearch()">Traži</button>
+  </div>
+  <div id="search-results"></div>
+
+  <!-- SUGGESTIONS -->
+  <div class="section-title" style="color:var(--pink)">💡 Tvoj prijedlog</div>
+  <div class="form-card">
+    <div class="form-group">
+      <label class="form-label">Tvoje ime (nije obavezno)</label>
+      <input id="sugg-author" class="form-control" type="text" placeholder="Npr. Marko, Ana..."/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Što bi htio/htjela za užinu? 🥗</label>
+      <textarea id="sugg-text" class="form-control" rows="3" placeholder="Npr. Pizza s gljivama i sirom..."></textarea>
+    </div>
+    <button class="btn btn-pink" style="background:var(--pink);color:white;width:100%" onclick="submitSuggestion()">
+      💌 Pošalji prijedlog
+    </button>
+  </div>
+
+</main>
+
+<!-- REVIEW MODAL -->
+<div id="review-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;padding:20px;overflow-y:auto">
+  <div style="max-width:500px;margin:40px auto;background:white;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-lg)">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <h3 style="font-size:1.2rem;font-weight:800;color:var(--purple)">💬 Recenzije</h3>
+      <button onclick="closeReviewModal()" style="background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--muted)">✕</button>
+    </div>
+    <div id="reviews-list-modal" class="reviews-list" style="margin-bottom:16px;max-height:300px;overflow-y:auto"></div>
+    <hr class="divider"/>
+    <div style="margin-top:14px">
+      <div class="form-group">
+        <label class="form-label">Tvoje ime</label>
+        <input id="rev-author" class="form-control" type="text" placeholder="Npr. Petra..."/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tvoja recenzija</label>
+        <textarea id="rev-text" class="form-control" rows="3" placeholder="Kako ti se svidjela današnja užina?"></textarea>
+      </div>
+      <button class="btn btn-purple" style="width:100%" onclick="submitReview()">✏️ Objavi recenziju</button>
+    </div>
+  </div>
+</div>
+
+<script src="/js/main.js"></script>
+</body>
+</html>
