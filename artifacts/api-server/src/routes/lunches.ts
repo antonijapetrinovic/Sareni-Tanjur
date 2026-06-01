@@ -69,6 +69,34 @@ router.post("/", (req, res) => {
   res.json({ lunch });
 });
 
+router.put("/:id", (req, res) => {
+  const { password, date, name, description, image } = req.body as {
+    password?: string;
+    date?: string;
+    name?: string;
+    description?: string;
+    image?: string;
+  };
+  const db = readDb();
+  if (password !== db.adminPassword) {
+    res.status(401).json({ error: "Neispravna lozinka" });
+    return;
+  }
+  const lunch = db.lunches.find((l) => l.id === req.params["id"]);
+  if (!lunch) {
+    res.status(404).json({ error: "Užina nije pronađena" });
+    return;
+  }
+  if (date) lunch.date = date;
+  if (name) lunch.name = name;
+  if (description) lunch.description = description;
+  if (image !== undefined && image !== null) {
+    lunch.image = image.trim() ? image.trim() : generateFoodClipart(lunch.name);
+  }
+  writeDb(db);
+  res.json({ lunch });
+});
+
 router.delete("/:id", (req, res) => {
   const { password } = req.body as { password?: string };
   const db = readDb();

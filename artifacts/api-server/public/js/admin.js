@@ -201,11 +201,119 @@ async function loadAdminLunches() {
             <div class="admin-lunch-name">${escHtml(l.name)} ${isToday ? '⭐' : ''}</div>
             <div class="admin-lunch-date">📅 ${formatDate(l.date)} | ❤️ ${l.likes.length} | ⭐ ${avg} | 💬 ${l.reviews.length}</div>
           </div>
-          <button class="delete-btn" onclick="deleteLunch('${l.id}', '${escHtml(l.name)}')">🗑️ Briši</button>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <button class="btn btn-blue" style="font-size:0.78rem;padding:5px 11px" onclick='openEditModal(${JSON.stringify(l).replace(/'/g,"&#39;")})'>✏️ Uredi</button>
+            <button class="delete-btn" onclick="deleteLunch('${l.id}', '${escHtml(l.name)}')">🗑️ Briši</button>
+          </div>
         </div>`;
     }).join('');
   } catch(e) {
     container.innerHTML = '<div class="empty-state"><p>Greška pri učitavanju</p></div>';
+  }
+}
+
+// ===== EDIT LUNCH =====
+let editCustomImage = false;
+let editAutoGenDebounce = null;
+
+function openEditModal(lunch) {
+  document.getElementById('edit-id').value = lunch.id;
+  document.getElementById('edit-date').value = lunch.date;
+  document.getElementById('edit-name').value = lunch.name;
+  document.getElementById('edit-desc').value = lunch.description;
+  document.getElementById('edit-image').value = lunch.image;
+  const prev = document.getElementById('edit-img-preview');
+  prev.src = lunch.image;
+  prev.style.display = 'block';
+  editCustomImage = false;
+  document.getElementById('edit-modal').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeEditModal() {
+  document.getElementById('edit-modal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+function onEditFileUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    editCustomImage = true;
+    document.getElementById('edit-image').value = e.target.result;
+    document.getElementById('edit-img-preview').src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+async function generateEditImage() {
+  const name = document.getElementById('edit-name').value.trim();
+  if (!name) { toast('Unesite naziv jela!', 'error'); return; }
+  toast('🎨 Generiranje slike...', 'info');
+  try {
+    const r = await fetch('/api/lunches/generate-image', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name })
+    });
+    const data = await r.json();
+    if (r.ok && data.image) {
+      document.getElementById('edit-image').value = data.image;
+      document.getElementById('edit-img-preview').src = data.image;
+      toast('✅ Slika generirana!', 'success');
+    }
+  } catch(e) { toast('Greška pri generiranju', 'error'); }
+}
+
+function onEditNameChange() {
+  if (editCustomImage) return;
+  clearTimeout(editAutoGenDebounce);
+  const name = document.getElementById('edit-name').value.trim();
+  if (!name) return;
+  editAutoGenDebounce = setTimeout(async () => {
+    try {
+      const r = await fetch('/api/lunches/generate-image', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name })
+      });
+      const data = await r.json();
+      if (r.ok && data.image) {
+        document.getElementById('edit-image').value = data.image;
+        document.getElementById('edit-img-preview').src = data.image;
+      }
+    } catch(e) {}
+  }, 600);
+}
+
+async function saveEdit() {
+  const id = document.getElementById('edit-id').value;
+  const date = document.getElementById('edit-date').value;
+  const name = document.getElementById('edit-name').value.trim();
+  const description = document.getElementById('edit-desc').value.trim();
+  const image = document.getElementById('edit-image').value;
+
+  if (!date || !name || !description) {
+    toast('Ispunite sva obavezna polja!', 'error');
+    return;
+  }
+  try {
+    const r = await fetch('/api/lunches/' + id, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: adminPassword, date, name, description, image })
+    });
+    const data = await r.json();
+    if (r.ok) {
+      toast('✅ Užina uspješno ažurirana!', 'success');
+      closeEditModal();
+      loadAdminLunches();
+    } else {
+      toast('Greška: ' + data.error, 'error');
+    }
+  } catch(e) {
+    toast('Greška pri spremanju', 'error');
   }
 }
 
