@@ -84,12 +84,16 @@ function showPanel(name) {
 }
 
 // ===== IMAGE HANDLING =====
+let customImageUploaded = false;
+let autoGenDebounce = null;
+
 function onFileUpload(event) {
   const file = event.target.files[0];
   if (!file) return;
   const reader = new FileReader();
   reader.onload = (e) => {
     const dataUrl = e.target.result;
+    customImageUploaded = true;
     document.getElementById('lunch-image').value = dataUrl;
     const prev = document.getElementById('img-preview');
     prev.src = dataUrl;
@@ -98,10 +102,13 @@ function onFileUpload(event) {
   reader.readAsDataURL(file);
 }
 
-async function generateAutoImage() {
+async function generateAutoImage(silent = false) {
   const name = document.getElementById('lunch-name').value.trim();
-  if (!name) { toast('Unesite naziv jela za auto-generiranje slike', 'error'); return; }
-  toast('🎨 Generiranje clipart slike...', 'info');
+  if (!name) {
+    if (!silent) toast('Unesite naziv jela!', 'error');
+    return;
+  }
+  if (!silent) toast('🎨 Generiranje clipart slike...', 'info');
   try {
     const r = await fetch('/api/lunches/generate-image', {
       method: 'POST',
@@ -114,18 +121,23 @@ async function generateAutoImage() {
       const prev = document.getElementById('img-preview');
       prev.src = data.image;
       prev.classList.add('visible');
-      toast('✅ Clipart slika generirana!', 'success');
+      if (!silent) toast('✅ Clipart slika generirana!', 'success');
     }
   } catch(e) {
-    toast('Greška pri generiranju slike', 'error');
+    if (!silent) toast('Greška pri generiranju slike', 'error');
   }
 }
 
 function onNameChange() {
-  const cur = document.getElementById('lunch-image').value;
-  if (!cur) {
+  if (customImageUploaded) return;
+  clearTimeout(autoGenDebounce);
+  const name = document.getElementById('lunch-name').value.trim();
+  if (!name) {
+    document.getElementById('lunch-image').value = '';
     document.getElementById('img-preview').classList.remove('visible');
+    return;
   }
+  autoGenDebounce = setTimeout(() => generateAutoImage(true), 600);
 }
 
 // ===== ADD LUNCH =====
@@ -152,6 +164,7 @@ async function addLunch() {
       document.getElementById('lunch-name').value = '';
       document.getElementById('lunch-desc').value = '';
       document.getElementById('lunch-image').value = '';
+      customImageUploaded = false;
       const prev = document.getElementById('img-preview');
       prev.classList.remove('visible');
       const today = new Date().toISOString().split('T')[0];
