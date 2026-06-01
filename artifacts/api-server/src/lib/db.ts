@@ -5,7 +5,7 @@ import crypto from "crypto";
 
 const __filenameLocal = fileURLToPath(import.meta.url);
 const __dirnameLocal = path.dirname(__filenameLocal);
-const DATA_DIR = path.resolve(__dirnameLocal, "..", "..", "data");
+const DATA_DIR = path.resolve(__dirnameLocal, "..", "data");
 const DATA_FILE = path.join(DATA_DIR, "data.json");
 
 export interface Review {
