@@ -39,6 +39,58 @@ body {
   position: sticky;
   top: 0;
   z-index: 100;
+  overflow: hidden;
+}
+
+/* ===== HEADER CLIPART ===== */
+.header-clipart {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hc-item {
+  position: absolute;
+  left: var(--hc-x);
+  top: var(--hc-y);
+  width: var(--hc-size);
+  height: var(--hc-size);
+  animation: hcFloat 3.2s ease-in-out infinite;
+  animation-delay: var(--hc-delay);
+  filter: drop-shadow(1px 2px 5px rgba(0,0,0,0.18));
+  opacity: 0.82;
+}
+
+@keyframes hcFloat {
+  0%, 100% { transform: translateY(0px) rotate(-3deg); }
+  50%       { transform: translateY(-9px) rotate(4deg); }
+}
+
+/* ===== FOOD STRIP ===== */
+.food-strip {
+  background: white;
+  border-bottom: 3px solid rgba(0,0,0,0.06);
+  padding: 6px 0;
+  display: flex;
+  overflow: hidden;
+  gap: 0;
+  white-space: nowrap;
+}
+
+.food-strip span {
+  font-size: 1.3rem;
+  padding: 0 10px;
+  animation: stripScroll 18s linear infinite;
+  display: inline-block;
+}
+
+.food-strip span:nth-child(even) {
+  animation-delay: -9s;
+}
+
+@keyframes stripScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-30px); }
 }
 
 @keyframes rainbowShift {
