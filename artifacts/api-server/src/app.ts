@@ -36,16 +36,10 @@ app.use(cors());
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 
-app.use(express.static(publicDir));
-
 app.use("/api", router);
 
 app.get("/admin", (_req, res) => {
   res.sendFile(path.join(publicDir, "admin.html"));
-});
-
-app.get("/", (_req, res) => {
-  res.sendFile(path.join(publicDir, "index.html"));
 });
 
 export default app;
